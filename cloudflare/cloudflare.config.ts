@@ -1,7 +1,7 @@
 import { defineConfig } from "cf/config";
 
 export default defineConfig({
-  // Set CLOUDFLARE_ACCOUNT_ID only after verifying the account named "default".
+  // Set CLOUDFLARE_ACCOUNT_ID only after verifying the account named "lirantal-web".
   accountId: process.env.CLOUDFLARE_ACCOUNT_ID,
   worker: {
     name: "daloradius-web",

@@ -6,7 +6,7 @@ Updated on 2026-11-13 after PR #5 merged to `master` as `bfb794c`. The user acce
 the corrected preview and authorized production deployment. The `daloradius-web`
 Worker and its production hostname routes are deployed from `master`.
 
-The verified Cloudflare account is named `default`. The active Free zone has exactly
+The verified Cloudflare account is named `lirantal-web`. The active Free zone has exactly
 two DNS records: the proxied apex A record and the proxied `www` CNAME. There are no
 other DNS records in the zone. A fresh private DNS export, Worker settings snapshot,
 and route snapshot were captured before this change. The zone had no Worker routes,
@@ -53,7 +53,7 @@ the same content; no canonical redirect is added.
 
 ## Account, hostnames and rollback scope
 
-- Verified account name: **default**; account and zone IDs are intentionally omitted.
+- Verified account name: **lirantal-web**; account and zone IDs are intentionally omitted.
 - The zone is active on the Free plan. Its complete DNS inventory contains only the
   website apex A record and `www` CNAME, both proxied. The `www` alias is confirmed.
 - No Worker route existed before this change. The private snapshots preserve the
@@ -86,7 +86,7 @@ Dependencies, generated assets/build output and `.env` files are ignored by Git.
 
 Deployment scripts refuse to run without an explicit 32-hex-digit
 `CLOUDFLARE_ACCOUNT_ID`. This prevents falling through to a CLI default;
-**the caller must verify that the ID belongs to the account named default**.
+**the caller must verify that the ID belongs to the account named `lirantal-web`**.
 
 After verifying the account and authenticating with the supported OAuth login:
 
@@ -102,7 +102,7 @@ triggers. Preview deployment does not apply production routes.
 ## Environment and access
 
 The first executor initially denied Cloudflare API access at proxy CONNECT. The user
-later verified the `default` account and working Git previews through the configured
+later verified the `lirantal-web` account and working Git previews through the configured
 integration. GitHub CLI authentication as `lirantal` is available in this workspace.
 Do not store tokens or secrets in this document or ask for them in chat.
 

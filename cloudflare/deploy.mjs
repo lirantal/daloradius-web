@@ -1,7 +1,7 @@
 import { spawnSync } from "node:child_process";
 
 if (!/^[a-f0-9]{32}$/i.test(process.env.CLOUDFLARE_ACCOUNT_ID ?? "")) {
-  throw new Error("Set CLOUDFLARE_ACCOUNT_ID to the verified ID of the account named default before deploying.");
+  throw new Error("Set CLOUDFLARE_ACCOUNT_ID to the verified ID of the account named lirantal-web before deploying.");
 }
 const preview = process.argv.includes("--preview");
 for (const [command, args] of [
